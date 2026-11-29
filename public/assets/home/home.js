@@ -37,6 +37,19 @@ if (!reduceMotion) {
 }
 
 
+// --- Altkey Toggle ---
+
+
+const altkeyElements = document.querySelectorAll('[data-altkey="toggle"]');
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Alt' || event.repeat) return;
+    altkeyElements.forEach((element) => {
+        element.classList.toggle('hidden');
+    });
+});
+
+
 // --- App Intro & Preview Animations ---
 
 
