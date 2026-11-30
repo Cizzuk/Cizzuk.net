@@ -40,11 +40,11 @@ if (!reduceMotion) {
 // --- Altkey Toggle ---
 
 
-const altkeyElements = document.querySelectorAll('[data-altkey="toggle"]');
+const shiftkeyElements = document.querySelectorAll('[data-shiftkey="toggle"]');
 
 document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Alt' || event.repeat) return;
-    altkeyElements.forEach((element) => {
+    if (event.key !== 'Shift' || event.repeat) return;
+    shiftkeyElements.forEach((element) => {
         element.classList.toggle('hidden');
     });
 });
