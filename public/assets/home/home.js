@@ -37,19 +37,6 @@ if (!reduceMotion) {
 }
 
 
-// --- Altkey Toggle ---
-
-
-const shiftkeyElements = document.querySelectorAll('[data-shiftkey="toggle"]');
-
-document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Shift' || event.repeat) return;
-    shiftkeyElements.forEach((element) => {
-        element.classList.toggle('hidden');
-    });
-});
-
-
 // --- App Intro & Preview Animations ---
 
 

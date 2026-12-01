@@ -58,13 +58,12 @@ scripts:
 
   <ul class="socials">
     {% set socials = [
-      { title: "GitHub", url: site.links.github, icon: "github", shiftkey: "toggle" },
-      { title: "Forgejo", url: site.links.forgejo, icon: "forgejo", shiftkey: "toggle", hidden: true },
+      { title: "GitHub", url: site.links.github, icon: "github" },
+      { title: "Forgejo", url: site.links.forgejo, icon: "forgejo" },
       { title: "X", url: site.links.twitter, icon: "twitter" },
-      { title: "Bluesky", url: site.links.atproto, icon: "bluesky" }
     ] %}
     {% for social in socials %}
-    <li {% if social.shiftkey %}data-shiftkey="{{ social.shiftkey }}"{% endif %} {% if social.hidden %}class="hidden"{% endif %}>
+    <li>
       <a href="{{ social.url }}" title="{{ social.title }}" itemprop="sameAs">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="/assets/home/socials/{{ social.icon }}-dark.png">
