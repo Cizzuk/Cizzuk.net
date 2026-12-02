@@ -64,7 +64,7 @@ a {
   text-decoration: none;
 
   &:is(:hover, :focus) {
-    color: var(--accent-dark);
+    color: var(--accent-contrast);
     text-decoration: underline;
   }
 }
@@ -81,7 +81,7 @@ b {
 
 hr {
   border: none;
-  border-top: 2px solid var(--bg-accent);
+  border-top: 2px solid var(--bg-contrast);
   margin: $base-margin-large 0;
 }
 
@@ -124,7 +124,7 @@ table {
 
   th,
   td {
-    background: var(--bg-accent);
+    background: var(--bg-contrast);
     border: 2px solid var(--bg);
     padding: 0.5em 1em;
   }
@@ -178,7 +178,7 @@ code * {
 code {
   $radius: 0.25em;
 
-  background: var(--bg-accent);
+  background: var(--bg-contrast);
   border-radius: $radius;
   font-size: 0.95em;
   padding: $radius*0.5 $radius;
@@ -387,9 +387,9 @@ article hgroup {
 // Color variables
 :root {
   --accent: #36f;
-  --accent-dark: #2050be;
+  --accent-contrast: #2447b3;
   --bg: #fafcff;
-  --bg-accent: #dceaff;
+  --bg-contrast: #e0ebff;
   --text: #383838;
   --text-gray: #707070;
   color-scheme: light dark;
@@ -397,10 +397,10 @@ article hgroup {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #3399ff;
-    --accent-dark: #90c0ff;
+    --accent: #4477ff;
+    --accent-contrast: #85a3ff;
     --bg: #000;
-    --bg-accent: #1a2040;
+    --bg-contrast: #0a1433;
     --text: #dcdce0;
     --text-gray: #909095;
   }
@@ -408,18 +408,18 @@ article hgroup {
 
 @media (prefers-contrast: more) {
   :root {
-    --accent: #0020ff;
-    --accent-dark: #001080;
-    --bg-accent: #cad8f3;
+    --accent: #0033ff;
+    --accent-contrast: #0024b3;
+    --bg-contrast: #d1e0ff;
     --text: #000;
     --text-gray: #3c3c3c;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --accent: #90c0ff;
-      --accent-dark: #c0daff;
-      --bg-accent: #2a304a;
+      --accent: #6699ff;
+      --accent-contrast: #b3ccff;
+      --bg-contrast: #0f1f4c;
       --text: #fff;
       --text-gray: #b0b0b0;
     }
