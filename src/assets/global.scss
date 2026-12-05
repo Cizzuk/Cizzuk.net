@@ -389,7 +389,7 @@ article hgroup {
   --accent: #36f;
   --accent-contrast: #2447b3;
   --bg: #fafcff;
-  --bg-contrast: #e0ebff;
+  --bg-contrast: #e0e8ff;
   --text: #383838;
   --text-gray: #707070;
   color-scheme: light dark;
@@ -397,8 +397,8 @@ article hgroup {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #4477ff;
-    --accent-contrast: #85a3ff;
+    --accent: #5080ff;
+    --accent-contrast: #85a6ff;
     --bg: #000;
     --bg-contrast: #0a1433;
     --text: #dcdce0;
@@ -410,15 +410,15 @@ article hgroup {
   :root {
     --accent: #0033ff;
     --accent-contrast: #0024b3;
-    --bg-contrast: #d1e0ff;
+    --bg-contrast: #d6e0ff;
     --text: #000;
     --text-gray: #3c3c3c;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --accent: #6699ff;
-      --accent-contrast: #b3ccff;
+      --accent: #80a0ff;
+      --accent-contrast: #a6bdff;
       --bg-contrast: #0f1f4c;
       --text: #fff;
       --text-gray: #b0b0b0;
