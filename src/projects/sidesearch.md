@@ -88,4 +88,4 @@ Apple Intelligenceに対応しているデバイスで、プライバシー重�
 
 ### ソースコード
 
-このアプリはオープンソースです。ソースコードは[GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }})で利用できます。
+このアプリはオープンソースです。ソースコードは[GitHub]({{ links.github }})と[Forgejo]({{ links.forgejo }})で利用できます。
