@@ -18,7 +18,7 @@ I sign the commits to my public Git repositories. This page provides the keys us
 | Type | Key ID | Since | Expires | Public Key |
 |-|-|-|-|-|
 | SSH | SHA256:eQaEgbw27wmJhNruwqJyjsb7/lRfhuQmwSmX/LP8/IU | {{ '2026-11-23' | date }} | None | [Download](/assets/keys/ssh/eQaEgbw27wmJhNruwqJyjsb7_lRfhuQmwSmX_LP8_IU.pub) |
-| SSH | SHA256:RO3cIVE3gAKCbVivOANSaqy0r3YZyL7xAWyeQy5eRp8 | {{ '2026-12-04' | date }} | None | [Download](/assets/keys/ssh/RO3cIVE3gAKCbVivOANSaqy0r3YZyL7xAWyeQy5eRp8.pub) |
+| SSH | SHA256:pVB4f1cKooAtx4kW1Mo/m2GRYRHvzi1fKN0ze3WmzPM | {{ '2026-12-06' | date }} | None | [Download](/assets/keys/ssh/pVB4f1cKooAtx4kW1Mo_m2GRYRHvzi1fKN0ze3WmzPM.pub) |
 
 In addition to the keys above, commits made via GitHub Apps or on GitHub.com are signed by GitHub. For more details, please refer to the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification#signature-verification-for-rebase-and-merge) or check the current [GitHub GPG public key](https://github.com/web-flow.gpg).
 
