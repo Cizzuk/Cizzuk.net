@@ -1,10 +1,16 @@
-name: Deploy
+name: Deploy (Cloudflare Workers)
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: cf-workers-deploy
+  cancel-in-progress: true
+
 jobs:
-  deploy:
+  cf-workers-deploy:
     runs-on: docker
     steps:
       - uses: https://data.forgejo.org/actions/checkout@v7

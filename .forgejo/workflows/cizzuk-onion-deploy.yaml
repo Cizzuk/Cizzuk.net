@@ -1,0 +1,49 @@
+name: Deploy (cizzuk-onion-caddy)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cizzuk-onion-deploy
+  cancel-in-progress: true
+
+jobs:
+  cizzuk-onion-deploy:
+    runs-on: docker
+    steps:
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@v7
+        with:
+          github-server-url: https://forgejo.cizzuk.net
+
+      - name: Build
+        run: |
+          npm install
+          npm run build
+
+      - name: Send _site
+        env:
+          DEPLOY_KEY: ${{ secrets.ONION_MIRROR_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ vars.ONION_MIRROR_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          apt-get update
+          apt-get install -y --no-install-recommends openssh-client
+          (
+            umask 077
+            work=$(mktemp -d)
+            trap 'rm -rf "$work"' EXIT
+            printf '%s\n' "$DEPLOY_KEY" > "$work/deploy_key"
+            printf '%s\n' "$KNOWN_HOSTS" > "$work/known_hosts"
+
+            test -f _site/index.html
+            tar -C _site --owner=0 --group=0 --numeric-owner -cf "$work/site.tar" .
+
+            ssh -p 2222 -i "$work/deploy_key" \
+              -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$work/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+              deploy@cizzuk-onion-deploy receive < "$work/site.tar"
+          )
