@@ -14,7 +14,8 @@ links:
   itunes_app: "6445839110"
   appstore: "https://apps.apple.com/app/weba11y/id6445839110"
   altstore: "/altstore/?appname=WebA11Y&bundleid=com.tsg0o0.safariweba11y"
-  source: "https://github.com/Cizzuk/WebA11Y"
+  github: "https://github.com/Cizzuk/WebA11Y"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/WebA11Y"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -60,8 +61,8 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.source }}/blob/main/LICENSE).
+This application is licensed under the [MIT License]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
-The app is open source, the source code is available on [GitHub]({{ links.source }}).
+The app is open source, the source code is available on [GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }}).

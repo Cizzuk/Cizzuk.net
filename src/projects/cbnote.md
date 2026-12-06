@@ -14,7 +14,8 @@ links:
   itunes_app: "6756120567"
   appstore: "https://apps.apple.com/app/cbnote/id6756120567"
   altstore: "/altstore/?appname=CBNote&bundleid=net.cizzuk.cbnote"
-  source: "https://github.com/Cizzuk/CBNote"
+  github: "https://github.com/Cizzuk/CBNote"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/CBNote"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -63,8 +64,8 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.source }}/blob/main/LICENSE).
+This application is licensed under the [MIT License]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
-The app is open source, the source code is available on [GitHub]({{ links.source }}).
+The app is open source, the source code is available on [GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }}).

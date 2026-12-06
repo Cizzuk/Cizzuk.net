@@ -14,7 +14,8 @@ links:
   itunes_app: "6445840140"
   appstore: "https://apps.apple.com/app/cse/id6445840140"
   altstore: "/altstore/?appname=Customize%20Search%20Engine&bundleid=com.tsg0o0.cse"
-  source: "https://github.com/Cizzuk/CSE"
+  github: "https://github.com/Cizzuk/CSE"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/CSE"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -94,8 +95,8 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.source }}/blob/main/LICENSE).
+This application is licensed under the [MIT License]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
-The app is open source, the source code is available on [GitHub]({{ links.source }}).
+The app is open source, the source code is available on [GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }}).

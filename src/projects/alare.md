@@ -14,7 +14,8 @@ links:
   itunes_app: "6759486773"
   appstore: "https://apps.apple.com/app/alare/id6759486773"
   altstore: "/altstore/?appname=Alare&bundleid=net.cizzuk.alare"
-  source: "https://github.com/Cizzuk/Alare"
+  github: "https://github.com/Cizzuk/Alare"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/Alare"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -67,8 +68,8 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.source }}/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
-The app is open source, the source code is available on [GitHub]({{ links.source }}).
+The app is open source, the source code is available on [GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }}).

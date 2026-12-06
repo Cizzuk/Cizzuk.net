@@ -14,7 +14,8 @@ links:
   itunes_app: "6802068584"
   appstore: "https://apps.apple.com/app/deflector/id6802068584"
   altstore: "/altstore/?appname=Deflector&bundleid=net.cizzuk.deflector"
-  source: "https://github.com/Cizzuk/Deflector"
+  github: "https://github.com/Cizzuk/Deflector"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/Deflector"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -55,8 +56,8 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.source }}/blob/main/LICENSE).
+This application is licensed under the [MIT License]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
-The app is open source, the source code is available on [GitHub]({{ links.source }}).
+The app is open source, the source code is available on [GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }}).

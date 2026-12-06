@@ -14,7 +14,8 @@ links:
   itunes_app: "6756973793"
   appstore: "https://apps.apple.com/app/side-search/id6756973793"
   altstore: "/altstore/?appname=Side%20Search&bundleid=net.cizzuk.sidesearch"
-  source: "https://github.com/Cizzuk/Side-Search"
+  github: "https://github.com/Cizzuk/Side-Search"
+  forgejo: "https://forgejo.cizzuk.net/Cizzuk/Side-Search"
 ---
 
 {% from 'AppBox.njk' import AppBox %}
@@ -83,8 +84,8 @@ Apple Intelligenceに対応しているデバイスで、プライバシー重�
 
 ### ライセンス
 
-このアプリは[MIT License]({{ links.source }}/blob/main/LICENSE)でライセンスされています。
+このアプリは[MIT License]({{ links.github }}/blob/main/LICENSE)でライセンスされています。
 
 ### ソースコード
 
-このアプリはオープンソースです。ソースコードは[GitHub]({{ links.source }})で利用できます。
+このアプリはオープンソースです。ソースコードは[GitHub]({{ links.github }}) and [Forgejo]({{ links.forgejo }})で利用できます。
