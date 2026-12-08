@@ -9,7 +9,7 @@ preview:
   - "/assets/projects/alare/preview1.png"
   - "/assets/projects/alare/preview2.png"
   - "/assets/projects/alare/preview3.png"
-version: "2.1"
+version: "2.2"
 links:
   itunes_app: "6759486773"
   appstore: "https://apps.apple.com/app/alare/id6759486773"
