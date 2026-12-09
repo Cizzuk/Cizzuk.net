@@ -9,7 +9,7 @@ preview:
   - "/assets/projects/cbnote/preview1.png"
   - "/assets/projects/cbnote/preview2.png"
   - "/assets/projects/cbnote/preview3.png"
-version: "3.0"
+version: "3.1"
 links:
   itunes_app: "6756120567"
   appstore: "https://apps.apple.com/app/cbnote/id6756120567"
