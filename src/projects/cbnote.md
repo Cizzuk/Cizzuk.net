@@ -64,7 +64,7 @@ Version: {{ version }}
 
 ### License
 
-This application is licensed under the [MIT License]({{ links.github }}/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal]({{ links.github }}/blob/main/LICENSE).
 
 ### Source Code
 
