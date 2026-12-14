@@ -58,12 +58,30 @@ const appPreviews = {
 };
 
 // Animations
+// As a workaround for a bug in macOS Safari 27.3, animations are rendered using requestAnimationFrame.
+
+const progressFor = (timing) => {
+    const animation = new Animation(
+        new KeyframeEffect(
+            document.createElement('div'),
+            [{ opacity: 0 }, { opacity: 1 }],
+            timing
+        )
+    );
+    animation.pause();
+
+    return (time) => {
+        animation.currentTime = time;
+        return animation.effect.getComputedTiming().progress ?? 0;
+    };
+};
 
 const sharedAnimationTiming = {
     duration: 1000,
     easing: 'cubic-bezier(0.2, 0.2, 0.1, 1)',
     fill: 'forwards'
 }
+const forwardProgress = progressFor(sharedAnimationTiming);
 
 const sharedAnimationTimingReverse = {
     duration: 1000,
@@ -71,77 +89,110 @@ const sharedAnimationTimingReverse = {
     easing: 'cubic-bezier(0.8, 0, 0.8, 0.8)',
     fill: 'forwards'
 }
+const reverseProgress = progressFor(sharedAnimationTimingReverse);
 
-const fadeInTumbling = [
-    { opacity: 0 },
-    { opacity: 1 }
-];
+const tracks = new Map();
+let frame = 0;
+
+const pump = (now) => {
+    for (const [key, track] of [...tracks]) {
+        const elapsed = Math.min(sharedAnimationTiming.duration, Math.max(0, now - track.started));
+        track.render(track.progress(elapsed));
+        if (elapsed < sharedAnimationTiming.duration) { continue; }
+        tracks.delete(key);
+        track.done?.();
+    }
+    frame = tracks.size ? requestAnimationFrame(pump) : 0;
+};
+
+const play = (key, reverse, render, done) => {
+    tracks.delete(key);
+    const track = {
+        started: performance.now(),
+        progress: reverse ? reverseProgress : forwardProgress,
+        render,
+        done
+    };
+    tracks.set(key, track);
+    render(track.progress(0));
+    if (!frame) {
+        frame = requestAnimationFrame(pump);
+    }
+};
+
+const fade = (element, show) => {
+    if ((element.dataset.isShown === 'true') === show) { return; }
+
+    element.dataset.isShown = show ? 'true' : 'false';
+    play(element, !show, (t) => {
+        element.style.opacity = t;
+    });
+};
 
 // App Preview Slide
 
 const appPreviewSlideRatio = '30%';
 const appPreviewSlideMargin = '3%';
 
-const appPreviewWrapperSlideTumbling = reduceMotion ? [
-    { transform: 'translateX(0)', opacity: 1 },
-    { transform: 'translateX(0)', opacity: 0, offset: 0.5 },
-    { transform: 'translateX(calc(-100% + 30% - 20px))', opacity: 0, offset: 0.5 },
-    { transform: 'translateX(calc(-100% + 30% - 20px))', opacity: 1 }
-] : [
-    { transform: 'translateX(0)' },
-    { transform: `translateX(calc((-100% + ${appPreviewSlideRatio}) - ${appPreviewSlideMargin}))` }
-];
+const wrapperShift = reduceMotion
+    ? '-100% + 30% - 20px'
+    : `(-100% + ${appPreviewSlideRatio}) - ${appPreviewSlideMargin}`;
 
-const appPreviewSlideTumbling = reduceMotion ? [
-    { transform: 'translateX(50%)' },
-    { transform: 'translateX(50%)', offset: 0.5 },
-    { transform: 'translateX(50cqw)', offset: 0.5 },
-    { transform: 'translateX(50cqw)' }
-] : [
-    { transform: 'translateX(50%)' },
-    { transform: 'translateX(50cqw)' }
-];
+const wrapperTransform = (t) => {
+    if (reduceMotion) {
+        return t < 0.5 ? 'translateX(0)' : `translateX(calc(${wrapperShift}))`;
+    }
+    if (t <= 0) { return 'translateX(0)'; }
+    if (t >= 1) { return `translateX(calc(${wrapperShift}))`; }
+    return `translateX(calc((${wrapperShift}) * ${t}))`;
+};
+
+const imageTransform = (t) => {
+    if (reduceMotion) {
+        return t < 0.5 ? 'translateX(50%)' : 'translateX(50cqw)';
+    }
+    if (t <= 0) { return 'translateX(50%)'; }
+    if (t >= 1) { return 'translateX(50cqw)'; }
+    return `translateX(calc(50% * ${1 - t} + 50cqw * ${t}))`;
+};
 
 let slidedAppPreview = false;
-const slideAppPreview = () => {
-    if (slidedAppPreview) return;
-    appPreviewWrapper.animate(appPreviewWrapperSlideTumbling, sharedAnimationTiming);
-    Object.values(appPreviews).forEach((element) => {
-        element.animate(appPreviewSlideTumbling, sharedAnimationTiming);
+
+const slideTo = (slid) => {
+    play('slide', !slid, (t) => {
+        appPreviewWrapper.style.transform = wrapperTransform(t);
+        if (reduceMotion) {
+            appPreviewWrapper.style.opacity = Math.abs(t - 0.5) * 2;
+        }
+        const transform = imageTransform(t);
+        Object.values(appPreviews).forEach((element) => {
+            element.style.transform = transform;
+        });
+    }, () => {
+        if (reduceMotion) {
+            appPreviewWrapper.style.opacity = '';
+        }
     });
+};
+
+const slideAppPreview = () => {
+    if (slidedAppPreview) { return; }
+    slideTo(true);
     slidedAppPreview = true;
 }
+
 const unslideAppPreview = () => {
-    if (!slidedAppPreview) return;
-    appPreviewWrapper.animate(appPreviewWrapperSlideTumbling, sharedAnimationTimingReverse);
-    Object.values(appPreviews).forEach((element) => {
-        element.animate(appPreviewSlideTumbling, sharedAnimationTimingReverse);
-    });
+    if (!slidedAppPreview) { return; }
+    slideTo(false);
     slidedAppPreview = false;
 }
 
 const showApp = (introElement, previewElement) => {
     Object.values(appIntros).forEach((element) => {
-        if (element === introElement) {
-            if (element.dataset.isShown !== 'true') {
-                element.animate(fadeInTumbling, sharedAnimationTiming);
-                element.dataset.isShown = 'true';
-            }
-        } else if (element.dataset.isShown === 'true') {
-            element.animate(fadeInTumbling, sharedAnimationTimingReverse);
-            element.dataset.isShown = 'false';
-        }
+        fade(element, element === introElement);
     });
     Object.values(appPreviews).forEach((element) => {
-        if (element === previewElement) {
-            if (element.dataset.isShown !== 'true') {
-                element.animate(fadeInTumbling, sharedAnimationTiming);
-                element.dataset.isShown = 'true';
-            }
-        } else if (element.dataset.isShown === 'true') {
-            element.animate(fadeInTumbling, sharedAnimationTimingReverse);
-            element.dataset.isShown = 'false';
-        }
+        fade(element, element === previewElement);
     });
 }
 
@@ -239,7 +290,9 @@ const fadeInClassElements = document.querySelectorAll('.fadein');
 const observerShowNormalFade = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.animate(fadeInTumbling, sharedAnimationTiming);
+            play(entry.target, false, (t) => {
+                entry.target.style.opacity = t;
+            });
             observerShowNormalFade.unobserve(entry.target);
         }
     });
