@@ -19,8 +19,9 @@ jobs:
           github-server-url: https://forgejo.cizzuk.net
 
       - name: Install
-        run: npm install
-        run: apt-get update && apt-get install -y --no-install-recommends openssh-client
+        run: |
+          npm install
+          apt-get update && apt-get install -y --no-install-recommends openssh-client
       
       - name: Build
         run: npm run build
