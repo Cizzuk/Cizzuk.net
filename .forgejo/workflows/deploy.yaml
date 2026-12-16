@@ -1,4 +1,4 @@
-name: Deploy (cizzuk-onion-caddy)
+name: Deploy
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cizzuk-onion-deploy
+  group: deploy
   cancel-in-progress: true
 
 jobs:
-  cizzuk-onion-deploy:
+  deploy:
     runs-on: docker
     steps:
       - name: Checkout
@@ -18,19 +18,25 @@ jobs:
         with:
           github-server-url: https://forgejo.cizzuk.net
 
+      - name: Install
+        run: npm install
+        run: apt-get update && apt-get install -y --no-install-recommends openssh-client
+      
       - name: Build
-        run: |
-          npm install
-          npm run build
+        run: npm run build
 
-      - name: Send _site
+      - name: Deploy to Cloudflare Workers
+        run: npx wrangler deploy --no-bundle
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy to Onion Mirror
         env:
           DEPLOY_KEY: ${{ secrets.ONION_MIRROR_DEPLOY_KEY }}
           KNOWN_HOSTS: ${{ vars.ONION_MIRROR_KNOWN_HOSTS }}
         run: |
           set -eu
-          apt-get update
-          apt-get install -y --no-install-recommends openssh-client
           (
             umask 077
             work=$(mktemp -d)
