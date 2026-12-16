@@ -7,7 +7,7 @@
     "not_found_handling": "404-page"
   },
   "build": {
-    "command": "npm run build",
+    "command": "node build_scripts/wrangler-build.js",
     "watch_dir": ["src", "public"]
   },
   "routes": [
