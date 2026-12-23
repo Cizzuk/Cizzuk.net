@@ -1,8 +1,8 @@
 export default [
-  "cse",
   "deflector",
-  "sidesearch",
   "alare",
+  "cse",
+  "sidesearch",
   "cbnote",
   "weba11y"
 ];
